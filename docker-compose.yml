@@ -1,0 +1,65 @@
+services:
+  db:
+    image: mysql:8
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-me-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-gawms}
+      MYSQL_USER: ${MYSQL_USER:-gawms}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-change-me-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Provisioned per the original architecture plan (docs/13_System_Architecture.md);
+    # not yet consumed by any backend code — reserved for future caching/queue use.
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    # Local fake SMTP server — simulates real email delivery without any external
+    # account/credentials. backend sends real SMTP messages here; view them at
+    # http://127.0.0.1:8025 or via its REST API. See docs/16_Workflow.md § 16.4.
+    ports:
+      - "8025:8025"
+    expose:
+      - "1025"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-gawms}:${MYSQL_PASSWORD:-change-me}@db:3306/${MYSQL_DATABASE:-gawms}
+      SECRET_KEY: ${SECRET_KEY:-change-me-secret}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-jwt-secret-32-bytes-minimum}
+      MAIL_SERVER: mailpit
+      MAIL_PORT: 1025
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    expose:
+      - "8000"
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend/js/config.docker.js:/usr/share/nginx/html/js/config.js:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

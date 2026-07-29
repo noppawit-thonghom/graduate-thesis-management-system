@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thesis — GAWMS</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="nav"></aside>
+    <div class="app-main">
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h2>Thesis</h2>
+            <div class="sub">เสนอหัวข้อวิทยานิพนธ์และติดตามรายการทั้งหมด</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="card">
+            <form id="thesis-form">
+              <fieldset>
+                <legend>ข้อมูลหลัก</legend>
+                <div class="form-grid">
+                  <div>
+                    <label for="student_id">รหัสนักศึกษา</label>
+                    <input id="student_id" required />
+                  </div>
+                  <div>
+                    <label for="title_th">ชื่อเรื่อง (ไทย)</label>
+                    <input id="title_th" required />
+                  </div>
+                  <div>
+                    <label for="title_en">ชื่อเรื่อง (อังกฤษ)</label>
+                    <input id="title_en" />
+                  </div>
+                  <div class="span-full">
+                    <label for="keywords">คำสำคัญ (คั่นด้วยจุลภาค)</label>
+                    <input id="keywords" placeholder="เช่น Machine Learning, NLP, ปัญญาประดิษฐ์" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>รายละเอียดงานวิจัย (ไม่บังคับ)</legend>
+                <div class="form-grid wide">
+                  <div>
+                    <label for="background">ความเป็นมาและความสำคัญ</label>
+                    <textarea id="background"></textarea>
+                  </div>
+                  <div>
+                    <label for="objectives">วัตถุประสงค์การวิจัย</label>
+                    <textarea id="objectives"></textarea>
+                  </div>
+                  <div>
+                    <label for="research_questions">คำถาม/สมมติฐานการวิจัย</label>
+                    <textarea id="research_questions"></textarea>
+                  </div>
+                  <div>
+                    <label for="scope">ขอบเขตการวิจัย</label>
+                    <textarea id="scope"></textarea>
+                  </div>
+                  <div>
+                    <label for="conceptual_framework">กรอบแนวคิด</label>
+                    <textarea id="conceptual_framework"></textarea>
+                  </div>
+                  <div>
+                    <label for="methodology">ระเบียบวิธีวิจัยเบื้องต้น</label>
+                    <textarea id="methodology"></textarea>
+                  </div>
+                  <div class="span-full">
+                    <label for="expected_benefits">ประโยชน์ที่คาดว่าจะได้รับ</label>
+                    <textarea id="expected_benefits"></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="btn-row">
+                <button type="submit">เสนอหัวข้อ</button>
+              </div>
+              <div class="error-text" id="thesis-form-error"></div>
+              <div class="success-text" id="thesis-form-success"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>รายการวิทยานิพนธ์</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>รหัสนักศึกษา</th><th>ชื่อเรื่อง</th><th>คำสำคัญ</th><th>สถานะ</th></tr>
+              </thead>
+              <tbody id="thesis-table-body"></tbody>
+            </table>
+          </div>
+          <p class="faint">
+            หมายเหตุ: ตอนนี้แสดงรายการวิทยานิพนธ์ทั้งหมด — การกรองเฉพาะของนักศึกษาแต่ละคน
+            (student-scoped view) ยังไม่ได้ implement ใน backend (ดู docs/21_Future_Work.md)
+          </p>
+          <div class="error-text" id="thesis-list-error"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/thesis.js"></script>
+</body>
+</html>

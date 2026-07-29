@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notifications — GAWMS</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="nav"></aside>
+    <div class="app-main">
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h2>Notifications</h2>
+            <div class="sub">
+              สร้างอัตโนมัติเมื่อมีเหตุการณ์ในระบบ (อนุมัติหัวข้อ, แต่งตั้งกรรมการ, กำหนดสอบ ฯลฯ) —
+              พร้อมส่งอีเมลจริง (จำลองผ่าน Mailpit บน Docker)
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ข้อความ</th><th>เวลา</th></tr></thead>
+            <tbody id="notifications-table-body"></tbody>
+          </table>
+        </div>
+        <div class="error-text" id="notifications-error"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

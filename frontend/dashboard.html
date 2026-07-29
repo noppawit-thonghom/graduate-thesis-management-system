@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — GAWMS</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="nav"></aside>
+    <div class="app-main">
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h2>Dashboard</h2>
+            <div class="sub">ภาพรวมระบบและสรุปตามบทบาทของคุณ</div>
+          </div>
+        </div>
+
+        <div class="card-grid" id="summary-cards">
+          <div class="stat-card"><div class="label skeleton" style="width:80px;height:10px"></div><div class="value skeleton" style="width:40px;height:24px;margin-top:10px"></div></div>
+          <div class="stat-card"><div class="label skeleton" style="width:80px;height:10px"></div><div class="value skeleton" style="width:40px;height:24px;margin-top:10px"></div></div>
+          <div class="stat-card"><div class="label skeleton" style="width:80px;height:10px"></div><div class="value skeleton" style="width:40px;height:24px;margin-top:10px"></div></div>
+        </div>
+
+        <div class="section">
+          <h3>Thesis by Status</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Status</th><th>Count</th></tr></thead>
+              <tbody id="status-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section" id="role-panel"></div>
+
+        <div class="error-text" id="dashboard-error"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

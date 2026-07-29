@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eligibility Check — GAWMS</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="nav"></aside>
+    <div class="app-main">
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h2>Eligibility Check</h2>
+            <div class="sub">
+              ตรวจสอบคุณสมบัตินักศึกษาอัตโนมัติตาม eligibility_rule ของหลักสูตร —
+              ดูกฎที่ตั้งไว้ได้ที่ <code>/api/eligibility_rule</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="card">
+            <form id="eligibility-form">
+              <div class="form-grid">
+                <div>
+                  <label for="student_id">รหัสนักศึกษา</label>
+                  <input id="student_id" required />
+                </div>
+                <div>
+                  <label for="check_type">ประเภทการตรวจสอบ</label>
+                  <select id="check_type">
+                    <option value="proposal_defense">proposal_defense (ยื่นสอบหัวข้อ)</option>
+                    <option value="final_defense">final_defense (ยื่นสอบจบ)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="thesis_id">Thesis ID (ถ้าไม่ระบุจะใช้เรื่องล่าสุด)</label>
+                  <input id="thesis_id" type="number" />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit">ตรวจสอบ</button>
+              </div>
+              <div class="error-text" id="eligibility-error"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="section" id="result-section" style="display:none">
+          <h3>ผลการตรวจสอบ</h3>
+          <div class="card">
+            <p>
+              สถานะ: <span id="result-badge"></span>
+              <span class="faint" id="result-rules-count"></span>
+            </p>
+            <ul id="result-reasons" style="margin:10px 0 0;padding-left:20px"></ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/eligibility.js"></script>
+</body>
+</html>

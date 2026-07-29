@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Students — GAWMS</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="nav"></aside>
+    <div class="app-main">
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h2>Students</h2>
+            <div class="sub">จัดการข้อมูลนักศึกษา รวมถึงผลสอบภาษาอังกฤษและการสอบวัดคุณสมบัติ</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="card">
+            <form id="student-form">
+              <fieldset>
+                <legend>ข้อมูลพื้นฐาน</legend>
+                <div class="form-grid">
+                  <div>
+                    <label for="student_id">รหัสนักศึกษา</label>
+                    <input id="student_id" required />
+                  </div>
+                  <div>
+                    <label for="first_name">ชื่อ</label>
+                    <input id="first_name" required />
+                  </div>
+                  <div>
+                    <label for="last_name">นามสกุล</label>
+                    <input id="last_name" required />
+                  </div>
+                  <div>
+                    <label for="email">อีเมล</label>
+                    <input id="email" type="email" required />
+                  </div>
+                  <div>
+                    <label for="phone">เบอร์โทรศัพท์</label>
+                    <input id="phone" placeholder="08x-xxx-xxxx" />
+                  </div>
+                  <div>
+                    <label for="status">สถานภาพ</label>
+                    <select id="status">
+                      <option value="active">active</option>
+                      <option value="graduated">graduated</option>
+                      <option value="withdrawn">withdrawn</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>ข้อมูลการศึกษา</legend>
+                <div class="form-grid">
+                  <div>
+                    <label for="program_id">Program ID</label>
+                    <input id="program_id" type="number" required />
+                  </div>
+                  <div>
+                    <label for="curriculum_id">Curriculum ID</label>
+                    <input id="curriculum_id" type="number" />
+                  </div>
+                  <div>
+                    <label for="admission_year">ปีที่เข้าศึกษา (พ.ศ.)</label>
+                    <input id="admission_year" type="number" placeholder="2568" />
+                  </div>
+                  <div>
+                    <label for="study_expire_date">วันสิ้นสุดสภาพการศึกษา</label>
+                    <input id="study_expire_date" type="date" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>ผลสอบภาษาอังกฤษ / วัดคุณสมบัติ</legend>
+                <div class="form-grid">
+                  <div>
+                    <label for="english_test_type">ประเภทผลสอบภาษาอังกฤษ</label>
+                    <select id="english_test_type">
+                      <option value="">— ไม่ระบุ —</option>
+                      <option value="TOEFL">TOEFL</option>
+                      <option value="IELTS">IELTS</option>
+                      <option value="TU-GET">TU-GET</option>
+                      <option value="CU-TEP">CU-TEP</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="english_test_score">คะแนน</label>
+                    <input id="english_test_score" placeholder="เช่น 6.5" />
+                  </div>
+                  <div>
+                    <label for="english_test_date">วันที่สอบ</label>
+                    <input id="english_test_date" type="date" />
+                  </div>
+                  <div>
+                    <label for="qualifying_exam_status">สถานะสอบวัดคุณสมบัติ</label>
+                    <select id="qualifying_exam_status">
+                      <option value="not_taken">not_taken</option>
+                      <option value="passed">passed</option>
+                      <option value="failed">failed</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="btn-row">
+                <button type="submit">บันทึกนักศึกษา</button>
+              </div>
+              <div class="error-text" id="student-form-error"></div>
+              <div class="success-text" id="student-form-success"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>รายชื่อนักศึกษา</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>รหัส</th><th>ชื่อ-นามสกุล</th><th>อีเมล</th><th>English</th><th>วัดคุณสมบัติ</th><th>สถานภาพ</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body"></tbody>
+            </table>
+          </div>
+          <div class="error-text" id="students-list-error"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/students.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documents — GAWMS</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="nav"></aside>
+    <div class="app-main">
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h2>Documents</h2>
+            <div class="sub">ออกคำสั่งแต่งตั้งเป็น PDF จริง พร้อม QR สำหรับตรวจสอบเอกสาร</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="card">
+            <form id="document-form">
+              <div class="form-grid">
+                <div>
+                  <label for="thesis_id">Thesis ID</label>
+                  <input id="thesis_id" type="number" required />
+                </div>
+                <div>
+                  <label for="order_type">ประเภทคำสั่ง</label>
+                  <select id="order_type">
+                    <option value="advisor-order">คำสั่งแต่งตั้งอาจารย์ที่ปรึกษา</option>
+                    <option value="committee-order">คำสั่งแต่งตั้งกรรมการสอบ</option>
+                  </select>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit">ออกเอกสาร</button>
+              </div>
+              <div class="error-text" id="document-form-error"></div>
+              <div class="success-text" id="document-form-success"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>เอกสารที่ออกแล้ว</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>เลขที่เอกสาร</th><th>Thesis ID</th><th>วันที่ออก</th><th>สถานะลงนาม</th><th></th></tr>
+              </thead>
+              <tbody id="documents-table-body"></tbody>
+            </table>
+          </div>
+          <div class="error-text" id="documents-list-error"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/documents.js"></script>
+</body>
+</html>

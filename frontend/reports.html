@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reports — GAWMS</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="nav"></aside>
+    <div class="app-main">
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h2>Reports</h2>
+            <div class="sub">ดาวน์โหลดเป็น CSV, Excel (XLSX) หรือ PDF ได้ทันที</div>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="stat-card">
+            <div class="label">รายชื่อนักศึกษาตามสถานะวิทยานิพนธ์</div>
+            <div class="btn-row">
+              <button class="secondary" data-report="students-by-status" data-format="csv">CSV</button>
+              <button class="secondary" data-report="students-by-status" data-format="xlsx">Excel</button>
+              <button class="secondary" data-report="students-by-status" data-format="pdf">PDF</button>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="label">ภาระงานอาจารย์ที่ปรึกษา/กรรมการ</div>
+            <div class="btn-row">
+              <button class="secondary" data-report="lecturer-workload" data-format="csv">CSV</button>
+              <button class="secondary" data-report="lecturer-workload" data-format="xlsx">Excel</button>
+              <button class="secondary" data-report="lecturer-workload" data-format="pdf">PDF</button>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="label">ผู้สำเร็จการศึกษา</div>
+            <div class="btn-row">
+              <button class="secondary" data-report="graduates" data-format="csv">CSV</button>
+              <button class="secondary" data-report="graduates" data-format="xlsx">Excel</button>
+              <button class="secondary" data-report="graduates" data-format="pdf">PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-text" id="reports-error"></div>
+        <div class="success-text" id="reports-success"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

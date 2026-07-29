@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Committee — GAWMS</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="nav"></aside>
+    <div class="app-main">
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h2>Committee</h2>
+            <div class="sub">แต่งตั้งกรรมการสอบวิทยานิพนธ์</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="card">
+            <form id="committee-form">
+              <div class="form-grid">
+                <div>
+                  <label for="thesis_id">Thesis ID</label>
+                  <input id="thesis_id" type="number" required />
+                </div>
+                <div>
+                  <label for="lecturer_id">Lecturer ID</label>
+                  <input id="lecturer_id" type="number" required />
+                </div>
+                <div>
+                  <label for="committee_role">บทบาท</label>
+                  <select id="committee_role">
+                    <option value="chair">chair</option>
+                    <option value="member">member</option>
+                    <option value="external">external</option>
+                  </select>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit">แต่งตั้ง</button>
+              </div>
+              <div class="error-text" id="committee-form-error"></div>
+              <div class="success-text" id="committee-form-success"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>รายชื่อกรรมการที่แต่งตั้งแล้ว</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Thesis ID</th><th>Lecturer ID</th><th>บทบาท</th></tr></thead>
+              <tbody id="committee-table-body"></tbody>
+            </table>
+          </div>
+          <div class="error-text" id="committee-list-error"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/committee.js"></script>
+</body>
+</html>
